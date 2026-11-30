@@ -1,0 +1,16 @@
+{
+  "name": "weiyang-memories",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/validate.mjs",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test scripts/weekly.test.mjs",
+    "check": "node --check src/app.js && node --check src/weekly.js && node --check src/weekly-home.js && node --check src/weekly-ui.js && node --check scripts/build.mjs && node --check scripts/serve.mjs && node --check scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
