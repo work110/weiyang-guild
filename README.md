@@ -2,6 +2,11 @@
 
 可獨立上傳至 GitHub 的版本，包含繁體中文、英文首頁、回憶相冊、每週精彩與照片分享。GitHub 儲存程式與原始照片，GitHub Actions 自動建置並部署 GitHub Pages。
 
+- 公開倉庫：[work110/weiyang-guild](https://github.com/work110/weiyang-guild)
+- 網站域名：[guild.owoj3.com](https://guild.owoj3.com/)
+- 每週維護位置：[content/未央每週精彩](https://github.com/work110/weiyang-guild/tree/main/content/未央每週精彩)
+- 發布狀態：[GitHub Actions](https://github.com/work110/weiyang-guild/actions)
+
 ## 每週只要上傳照片
 
 在 GitHub 倉庫新增日期資料夾並上傳照片，完成 Commit changes 後就會自動更新：
@@ -68,9 +73,9 @@ npm start
 
 ## 沿用 guild.owoj3.com
 
-目前此域名仍由原本 Sites 網站提供服務。本專案準備好並不代表已切換主機。
+此倉庫已啟用 GitHub Pages，網站已綁定 `guild.owoj3.com`，DNS 的 `guild` CNAME 目標為 `work110.github.io`。HTTPS 憑證與 Enforce HTTPS 狀態可在倉庫 Settings → Pages 查看。
 
-遷移時依序完成：
+以下保留域名重新綁定或日後遷移時的順序：
 
 1. 確認新的 GitHub Pages 測試網址正常。
 2. 在 Pages 設定填入 `guild.owoj3.com`，完成 GitHub 要求的域名驗證。
