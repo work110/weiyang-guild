@@ -6,7 +6,7 @@ const boss = id => ({ id, time: '20:30', name: 'boss挑戰', nameEn: 'Boss chall
 const duel = id => ({ id, time: '20:30', name: '1vs1決鬥場活動', nameEn: '1v1 arena' });
 const war = (id, time, last = false) => ({
   id, time,
-  name: last ? '【工會戰】第三場' : '【工會戰】第一場，第二場',
+  name: last ? '【公會戰】第三場' : '【公會戰】第一場，第二場',
   nameEn: last ? 'Guild war · Round 3' : 'Guild war · Rounds 1 & 2'
 });
 const day = (day, label, labelEn, events) => ({
