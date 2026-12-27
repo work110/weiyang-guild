@@ -11,4 +11,7 @@ export function parseWeekDate(folder) {
 export function photoId(relativePath) {
   return createHash('sha256').update(relativePath.normalize('NFC')).digest('hex').slice(0, 20);
 }
-export const naturalOrder = (a, b) => a.name.localeCompare(b.name, 'zh-Hant', { numeric: true });
+const imageStem = name => name.replace(/\.(png|jpe?g|webp|avif|gif)$/i, '');
+export const naturalOrder = (a, b) =>
+  imageStem(a.name).localeCompare(imageStem(b.name), 'zh-Hant', { numeric: true }) ||
+  a.name.localeCompare(b.name, 'zh-Hant', { numeric: true });

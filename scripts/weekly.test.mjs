@@ -32,8 +32,11 @@ test('weekly albums remain separate, sort by publication date and preserve photo
     const stable=before[1].photos.find(p=>p.name==='2').id;
     assert.equal(stable,photoId('2.gif'));
     await image('未央每週精彩/20261130/0.gif');
+    await image('未央每週精彩/20261130/0-1.gif');
+    await image('未央每週精彩/20261130/0-2.gif');
     await build({sourceDirectory,outputDirectory});
     const after=(await read('weekly.json')).weeks;
+    assert.deepEqual(after[1].photos.map(p=>p.name),['0','0-1','0-2','2','10']);
     assert.equal(after[1].photos.find(p=>p.name==='2').id,stable);
     assert.equal((await read('gallery.json')).photos.length,1);
     for(const week of after) for(const photo of week.photos) await readFile(path.join(outputDirectory,decodeURIComponent(photo.src)));
