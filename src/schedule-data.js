@@ -16,12 +16,12 @@ const day = (day, label, labelEn, events) => ({
 
 export const WEEKLY_SCHEDULE = [
   day(1, '週一', 'Monday', [pool('mon-pool', '21:00'), raid('mon-raid')]),
-  day(2, '週二', 'Tuesday', [boss('tue-boss'), pool('tue-pool', '21:30'), raid('tue-raid')]),
-  day(3, '週三', 'Wednesday', [boss('wed-boss'), pool('wed-pool', '21:30'), {
+  day(2, '週二', 'Tuesday', [boss('tue-boss'), raid('tue-raid'), pool('tue-pool', '21:00')]),
+  day(3, '週三', 'Wednesday', [boss('wed-boss'), {
     id: 'wed-lingxiao', time: '21:00', name: '【凌霄：10人boss挑戰】', nameEn: 'Lingxiao · 10-player boss challenge'
-  }]),
-  day(4, '週四', 'Thursday', [duel('thu-duel'), pool('thu-pool', '21:30')]),
-  day(5, '週五', 'Friday', [duel('fri-duel'), pool('fri-pool', '21:30'), raid('fri-raid')]),
+  }, pool('wed-pool', '21:00')]),
+  day(4, '週四', 'Thursday', [duel('thu-duel'), pool('thu-pool', '21:00')]),
+  day(5, '週五', 'Friday', [duel('fri-duel'), raid('fri-raid'), pool('fri-pool', '21:00')]),
   day(6, '週六', 'Saturday', [war('sat-war-1-2', '20:30'), pool('sat-pool', '21:00'), war('sat-war-3', '21:20', true)]),
   day(7, '週日', 'Sunday', [war('sun-war-1-2', '20:30'), pool('sun-pool', '21:00'), war('sun-war-3', '21:20', true)])
 ];

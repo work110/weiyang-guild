@@ -46,10 +46,10 @@ test('both Monday activities are next together and are marked starting only duri
   assert.equal(after.next[0].date, '2026-12-29');
 });
 
-test('Tuesday advances from boss challenge to dungeon to music in chronological order', () => {
-  assert.equal(at('2026-12-29T20:31:00+08:00').next[0].id, 'tue-raid');
+test('Tuesday advances from boss challenge to simultaneous dungeon and music activities', () => {
+  assert.deepEqual(at('2026-12-29T20:31:00+08:00').next.map(event => event.id), ['tue-raid', 'tue-pool']);
   assert.equal(at('2026-12-29T21:00:00+08:00').isStartingNow, true);
-  assert.equal(at('2026-12-29T21:01:00+08:00').next[0].id, 'tue-pool');
+  assert.equal(at('2026-12-29T21:01:00+08:00').next[0].id, 'wed-boss');
   assert.equal(at('2026-12-29T21:31:00+08:00').next[0].id, 'wed-boss');
 });
 
@@ -98,7 +98,7 @@ test('New York and Tokyo clocks use their own local date while keeping the same 
 
 test('half-hour time zones convert every event without rounding to whole hours', () => {
   const week = getWeekSchedule(new Date('2026-12-29T05:00:00Z'), 'Asia/Kolkata');
-  assert.deepEqual(week[1].events.map(event => event.time), ['18:00', '18:30', '19:00']);
+  assert.deepEqual(week[1].events.map(event => event.time), ['18:00', '18:30', '18:30']);
   assert.equal(week[1].events[0].sourceTime, '20:30');
   const starting = getScheduleState(new Date('2026-12-29T12:30:30Z'), 'Asia/Kolkata');
   assert.equal(starting.time, '18:00');
@@ -110,7 +110,7 @@ test('activities crossing local midnight move to the correct weekday and calenda
   assert.equal(week[0].date, '2026-12-28');
   assert.deepEqual(week[1].events.map(event => event.id), ['mon-pool', 'mon-raid']);
   assert.ok(week[1].events.every(event => event.time === '02:00' && event.day === 2 && event.sourceDay === 1));
-  assert.deepEqual(week[2].events.map(event => event.time), ['01:30', '02:00', '02:30']);
+  assert.deepEqual(week[2].events.map(event => event.time), ['01:30', '02:00', '02:00']);
   const following = getWeekSchedule(new Date('2027-01-04T00:00:00Z'), 'Pacific/Auckland');
   assert.equal(following[0].events[0].id, 'sun-war-1-2');
   assert.equal(following[0].events[0].key, 'sun-war-1-2@2027-01-03');
