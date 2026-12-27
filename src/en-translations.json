@@ -97,5 +97,21 @@
   "請複製下方連結：": "Copy the link below:",
   "分享連結": "Share link",
   "完成": "Done",
-  "每週精彩": "Weiyang Weekly"
+  "每週精彩": "Weiyang Weekly",
+  "每週日程": "Weekly schedule",
+  "這一週，<span>一起赴約。</span>": "A week of <span>good company.</span>",
+  "顯示時間": "Display times in",
+  "我的時區（自動）": "My time zone (automatic)",
+  "公會時間（UTC+8）": "Guild time (UTC+8)",
+  "每週固定相聚，把時間留給彼此。": "A little time together, every week.",
+  "公會原定時間：UTC+8": "Original guild schedule: UTC+8",
+  "今天與下一場活動會自動標示。": "Today and the next activity are highlighted automatically.",
+  "2026/12/28 起，每週重複。": "Repeats weekly from 28 Dec 2026.",
+  "依開始時間排列，同時段活動並列。": "Sorted by start time. Simultaneous activities appear together.",
+  "目前顯示公會時間 UTC+8。啟用 JavaScript 可自動換算時區並標示今日活動。": "Showing guild time (UTC+8). Enable JavaScript for automatic time zone conversion and today's highlights.",
+  "今日活動浮窗": "Today's activities widget",
+  "收合活動浮窗": "Collapse the activities widget",
+  "今日活動": "Today's activities",
+  "查看完整每週日程": "View the full weekly schedule",
+  "每週相聚，不錯過。": "Make time for good company."
 }

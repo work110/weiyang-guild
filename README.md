@@ -45,6 +45,14 @@ content/
 
 放在 `content/回憶相冊`、`content/建築照片`。也可在 `content` 新增其他分類資料夾。這些分類不會混入每週精彩。`site.config.json` 設定來源為專案內的 `./content`。
 
+## 首頁每週日程
+
+首頁提供完整每週日程及右下角可收合的今日活動窗，手機版也可展開查看。日程自 `2026-12-28` 起生效，原定時間使用公會時間 **UTC+8**；啟用 JavaScript 後，預設換算成訪客裝置時區，也可切回公會時間。跨日或夏令時間差異會反映在星期與開始時間上。
+
+今天與下一場活動會依所選時區自動更新，同時開始的活動會一起標示。日程只提供開始時間，因此不推定活動何時結束。JavaScript 無法執行時，仍可查看 UTC+8 的完整週表。
+
+維護活動請編輯 `src/schedule-data.js` 中的 `WEEKLY_SCHEDULE`，保留公會 UTC+8 時間並同步更新中英文名稱；`src/schedule.js` 控制自動時區、標示及浮動窗，`src/schedule.css` 控制版型。建置會將同一份資料產生中英文靜態週表，無須重複編輯 HTML。
+
 ## 本機使用
 
 需要 Node.js 22 以上與 Python 3.13（GitHub Actions 使用 Node.js 24 與 Python 3.13）。圖片工具版本固定在 `requirements.txt`。
@@ -95,6 +103,7 @@ npm start
 | 英文文案對照 | `src/en-translations.json` |
 | 首頁互動與分類英文名稱 | `src/app.js` |
 | 週相冊與分享 | `src/weekly.js`、`src/weekly-ui.js` |
+| 每週日程、時區與今日活動窗 | `src/schedule-data.js`、`src/schedule.js`、`src/schedule.css` |
 | Discord 與 PV 連結、照片來源 | `site.config.json` |
 | 版型 | `src/style.css`、`src/weekly.css` |
 | 發布流程 | `.github/workflows/pages.yml` |

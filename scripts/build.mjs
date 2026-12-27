@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { parseWeekDate, photoId, naturalOrder } from './weekly-data.mjs';
+import { renderScheduleDays } from './render-schedule.mjs';
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export async function build({ sourceDirectory, outputDirectory } = {}) {
   const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
@@ -84,15 +85,18 @@ export async function build({ sourceDirectory, outputDirectory } = {}) {
   const hero = preferred.map(p=>photos.find(x=>decodeURIComponent(x.src).includes(p))).find(Boolean) || photos[0];
   await writeFile(path.join(output, 'gallery.json'), JSON.stringify({ photos, hero:hero?.src, config }, null, 2));
   await writeFile(path.join(output, 'weekly.json'), JSON.stringify({ weeks }, null, 2));
-  const files=['index.html', 'weekly.html', 'style.css', 'weekly.css', 'app.js', 'weekly.js', 'weekly-home.js', 'weekly-ui.js'];
+  const files=['index.html', 'weekly.html', 'style.css', 'weekly.css', 'schedule.css', 'app.js', 'weekly.js', 'weekly-home.js', 'weekly-ui.js', 'schedule.js', 'schedule-data.js'];
   for(const name of files) {
     await copyFile(path.join(root, 'src', name), path.join(output, name));
   }
+  const homepage = await readFile(path.join(output, 'index.html'), 'utf8');
+  await writeFile(path.join(output, 'index.html'), homepage.replace('<!-- schedule-days -->', renderScheduleDays()));
   const translations = JSON.parse(await readFile(path.join(root, 'src', 'en-translations.json'), 'utf8'));
   const translationPattern = Object.keys(translations).sort((a,b)=>b.length-a.length).map(text=>text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
   for(const [original, translated] of [['index.html', 'en.html'], ['weekly.html', 'weekly-en.html']]) {
     const html = await readFile(path.join(root, 'src', original), 'utf8');
-    const english = html.replace(new RegExp(translationPattern, 'g'), original=>translations[original]);
+    const english = html.replace(new RegExp(translationPattern, 'g'), original=>translations[original])
+      .replace('<!-- schedule-days -->', renderScheduleDays(true));
     await writeFile(path.join(output, translated), english);
   }
   // Version scripts and styles so returning visitors receive updated code after publication.
@@ -100,11 +104,11 @@ export async function build({ sourceDirectory, outputDirectory } = {}) {
   for(const file of files) hash.update(await readFile(path.join(output,file)));
   const version=hash.digest('hex').slice(0,12);
   for(const file of ['index.html','en.html','weekly.html','weekly-en.html']) {
-    const html=(await readFile(path.join(output,file),'utf8')).replace(/(src|href)="((?:style|weekly)\.css|(?:app|weekly|weekly-home)\.js)"/g,(_,attr,asset)=>`${attr}="${asset}?v=${version}"`);
+    const html=(await readFile(path.join(output,file),'utf8')).replace(/(src|href)="((?:style|weekly|schedule)\.css|(?:app|weekly|weekly-home|schedule)\.js)"/g,(_,attr,asset)=>`${attr}="${asset}?v=${version}"`);
     await writeFile(path.join(output,file),html);
   }
-  for(const file of ['weekly.js','weekly-home.js']) {
-    const js=(await readFile(path.join(output,file),'utf8')).replace("'./weekly-ui.js'",`'./weekly-ui.js?v=${version}'`);
+  for(const [file, dependency] of [['weekly.js','weekly-ui.js'],['weekly-home.js','weekly-ui.js'],['schedule.js','schedule-data.js']]) {
+    const js=(await readFile(path.join(output,file),'utf8')).replace(`'./${dependency}'`,`'./${dependency}?v=${version}'`);
     await writeFile(path.join(output,file),js);
   }
   await writeFile(path.join(output,'.nojekyll'),'');
